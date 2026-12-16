@@ -70,7 +70,7 @@
   "peerDependencies": {
     "@arckit/daisyui": ">=1",
     "@tanstack/react-form": ">=1",
-    "effect": ">=3",
+    "effect": ">=4",
     "react": ">=19"
   },
   "peerDependenciesMeta": {
@@ -91,7 +91,7 @@
     "@tanstack/react-form": "^1.33.6",
     "@types/react": "^19.3.3",
     "@vitest/coverage-v8": "^5.1.2",
-    "effect": "^3.0.0",
+    "effect": "^4.2.1",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "knip": "^6.53.0",

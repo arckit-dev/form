@@ -2,7 +2,7 @@ import { Schema } from 'effect';
 import { describe, expect, it } from 'vitest';
 import { applyEffectSchema } from './apply-effect-schema';
 
-const Email = Schema.String.pipe(Schema.pattern(/@/, { message: () => 'invalid' }));
+const Email = Schema.String.check(Schema.isPattern(/@/, { message: 'invalid' }));
 
 const Contact = Schema.Struct({ name: Schema.String, email: Email });
 
