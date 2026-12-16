@@ -1,3 +1,10 @@
+## [2.0.2](https://github.com/arckit-dev/form/compare/v2.0.1...v2.0.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* link invalid fields to their error and focus the first one ([889be16](https://github.com/arckit-dev/form/commit/889be16ba80b3646e7ecd16c13a3da4741dbbbf2))
+
 ## [2.0.1](https://github.com/arckit-dev/form/compare/v2.0.0...v2.0.1) (2026-05-30)
 
 
