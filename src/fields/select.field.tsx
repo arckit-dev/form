@@ -1,5 +1,6 @@
 import { Select as SelectBase, type SelectProps as SelectBaseProps } from '@arckit/daisyui/primitives';
 import { useFieldContext } from '../form-context';
+import { errorProps } from './error-props';
 import { hasError } from './has-error';
 
 type SelectProps = Omit<SelectBaseProps, 'name' | 'value' | 'onChange'> & {
@@ -24,6 +25,7 @@ export const Select = ({ className = 'w-full', isPending, onValueChange, childre
       color={hasError(state) ? 'select-error' : undefined}
       className={className}
       {...props}
+      {...errorProps(name, hasError(state), props['aria-describedby'])}
     >
       {children}
     </SelectBase>

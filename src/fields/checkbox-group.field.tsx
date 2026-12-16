@@ -1,6 +1,7 @@
 import { Checkbox as CheckboxBase, type CheckboxProps as CheckboxBaseProps } from '@arckit/daisyui/primitives';
 import type { ReactNode } from 'react';
 import { useFieldContext } from '../form-context';
+import { errorProps } from './error-props';
 import { hasError } from './has-error';
 import { Label } from './label.field';
 
@@ -40,6 +41,7 @@ export const CheckboxGroup = ({
         color={hasError(state) ? 'checkbox-error' : 'checkbox-primary'}
         className={state.meta.errors.length === 0 ? 'not-checked:border-base-500' : undefined}
         {...props}
+        {...errorProps(name, hasError(state), props['aria-describedby'])}
       />
       {label}
     </Label>
