@@ -90,10 +90,10 @@
     "@size-limit/file": "^14.3.0",
     "@tanstack/react-form": "^1.0.0",
     "@types/react": "^19.0.0",
-    "@vitest/coverage-v8": "^4.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "effect": "^3.0.0",
     "husky": "^9.1.7",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.0.1",
     "knip": "^6.53.0",
     "lint-staged": "^17.7.0",
     "publint": "^0.3.25",
@@ -102,7 +102,7 @@
     "size-limit": "^14.3.0",
     "tsup": "^8.4.0",
     "typescript": "^5.9.0",
-    "vitest": "^4.0.0"
+    "vitest": "^5.1.2"
   },
   "size-limit": [
     {
