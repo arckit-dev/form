@@ -1,6 +1,7 @@
 import { Textarea as TextareaBase, type TextareaProps as TextareaBaseProps } from '@arckit/daisyui/primitives';
 import { cn } from '@arckit/daisyui/utils';
 import { useFieldContext } from '../form-context';
+import { errorProps } from './error-props';
 import { hasError } from './has-error';
 
 type TextareaProps = Omit<TextareaBaseProps, 'name'> & {
@@ -20,6 +21,7 @@ export const Textarea = ({ className = 'w-full', isPending, ...props }: Textarea
       onChange={(e) => handleChange(e.target.value)}
       className={cn(hasError(state) && 'textarea-error', className)}
       {...props}
+      {...errorProps(name, hasError(state), props['aria-describedby'])}
     />
   );
 };

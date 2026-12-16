@@ -1,5 +1,6 @@
 import { Checkbox as CheckboxBase, type CheckboxProps as CheckboxBaseProps } from '@arckit/daisyui/primitives';
 import { useFieldContext } from '../form-context';
+import { errorProps } from './error-props';
 import { hasError } from './has-error';
 import { Label } from './label.field';
 
@@ -35,6 +36,7 @@ export const Checkbox = ({
         color={showError ? 'checkbox-error' : 'checkbox-primary'}
         className={showError ? undefined : 'not-checked:border-base-500'}
         {...props}
+        {...errorProps(name, showError, props['aria-describedby'])}
       />
       {children}
     </Label>

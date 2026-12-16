@@ -1,6 +1,7 @@
 import { Input as InputBase, type InputProps as InputBaseProps } from '@arckit/daisyui/primitives';
 import { cn } from '@arckit/daisyui/utils';
 import { useFieldContext } from '../form-context';
+import { errorProps } from './error-props';
 import { hasError } from './has-error';
 
 type InputProps = Omit<InputBaseProps, 'name'> & {
@@ -22,6 +23,7 @@ export const Input = ({ className = 'w-full', type = 'text', isPending, isConnec
       onChange={(e) => handleChange(e.target.value)}
       className={cn(hasError(state) && 'input-error', className)}
       {...props}
+      {...errorProps(name, hasError(state), props['aria-describedby'])}
     />
   ) : (
     <InputBase
@@ -29,6 +31,7 @@ export const Input = ({ className = 'w-full', type = 'text', isPending, isConnec
       disabled={isPending ?? props.disabled}
       className={cn('w-full', hasError(state) && 'input-error', className)}
       {...props}
+      {...errorProps(name, hasError(state), props['aria-describedby'])}
     />
   );
 };
