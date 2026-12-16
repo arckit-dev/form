@@ -6,7 +6,7 @@ TanStack Form integration with DaisyUI field components and form utilities.
 [![npm downloads](https://img.shields.io/npm/dm/@arckit/form)](https://www.npmjs.com/package/@arckit/form)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@arckit/form)](https://bundlephobia.com/package/@arckit/form)
 [![codecov](https://codecov.io/gh/arckit-dev/form/graph/badge.svg)](https://codecov.io/gh/arckit-dev/form)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 ## Table of Contents
 

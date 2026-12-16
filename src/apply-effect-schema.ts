@@ -1,35 +1,34 @@
-import { Either, ParseResult, Schema } from 'effect';
-import type { Left, Right } from 'effect/Either';
-import type { ArrayFormatterIssue, ParseError } from 'effect/ParseResult';
+import { Result, Schema, SchemaIssue } from 'effect';
 
-type StandardErrors = Record<string, { message: ArrayFormatterIssue['message']; type: ArrayFormatterIssue['_tag'] }[]>;
+type StandardErrors = Record<string, { message: string }[]>;
+
+type Issue = ReturnType<typeof formatIssue>['issues'][number];
 
 const EMPTY_ERRORS: StandardErrors = {};
 
-const errorKeyAt =
-  (index: number) =>
-  (path: readonly PropertyKey[]): string =>
-    path.slice(0, index + 1).join('.');
+const formatIssue = SchemaIssue.makeFormatterStandardSchemaV1();
 
-const errorsIn =
-  ({ path, message, _tag: type }: ArrayFormatterIssue) =>
-  (error: StandardErrors, _: unknown, index: number): StandardErrors => ({
-    ...error,
-    [errorKeyAt(index)(path)]: [{ message, type }]
-  });
+const toKey = (segment: NonNullable<Issue['path']>[number]): string =>
+  String(typeof segment === 'object' ? segment.key : segment);
 
-const toStandardError = (errors: StandardErrors, arrayFormatterIssue: ArrayFormatterIssue): StandardErrors => ({
+const toStandardError = (errors: StandardErrors, { path = [], message }: Issue): StandardErrors => ({
   ...errors,
-  ...arrayFormatterIssue.path.reduce(errorsIn(arrayFormatterIssue), {})
+  ...Object.fromEntries(
+    path.map((_, index) => [
+      path
+        .slice(0, index + 1)
+        .map(toKey)
+        .join('.'),
+      [{ message }]
+    ])
+  )
 });
 
-const toStandardErrors = (errors: ArrayFormatterIssue[]): StandardErrors => errors.reduce(toStandardError, EMPTY_ERRORS);
-
-const errorsFrom = <TFormData>(result: Left<ParseError, TFormData> | Right<ParseError, TFormData>) =>
-  Either.isRight(result) ? {} : toStandardErrors(ParseResult.ArrayFormatter.formatErrorSync(result.left));
-
 export const applyEffectSchema =
-  <TFormData>(schema: Schema.Schema.AnyNoContext) =>
+  <TFormData>(schema: Schema.ConstraintDecoder<unknown>) =>
   ({ value }: { value: TFormData }) => ({
-    fields: errorsFrom(Schema.decodeEither(schema, { errors: 'all' })(value))
+    fields: Result.match(Schema.decodeUnknownResult(schema, { errors: 'all' })(value), {
+      onSuccess: () => EMPTY_ERRORS,
+      onFailure: ({ issue }) => formatIssue(issue).issues.reduce(toStandardError, EMPTY_ERRORS)
+    })
   });

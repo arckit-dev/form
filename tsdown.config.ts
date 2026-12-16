@@ -1,16 +1,15 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { defineConfig } from 'tsup';
+import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: ['src/index.ts', 'src/apply-effect-schema.ts'],
   format: ['esm', 'cjs'],
   dts: true,
-  splitting: false,
+  hash: false,
+  fixedExtension: false,
   sourcemap: true,
   clean: true,
-  treeshake: true,
-  minify: false,
   outDir: 'dist',
   target: 'es2022',
   async onSuccess() {
